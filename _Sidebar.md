@@ -1,6 +1,7 @@
 **[OmaRGB](Home)**
 
 * [Devices](Devices)
+* [Engines](Engines)
 * [Extending](Extending)
 * [From Omarchy](From-Omarchy)
 

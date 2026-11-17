@@ -1,4 +1,4 @@
-Work starts as a GitHub issue, described in [CONTRIBUTE.md](https://github.com/ekollof/OmaRGB/blob/master/CONTRIBUTE.md). This page is the shape of the change itself.
+Work starts as a GitHub issue, described in [CONTRIBUTE.md](https://github.com/ekollof/OmaRGB/blob/master/CONTRIBUTE.md). This page is the shape of the change itself. Setup for the engines that already ship is on [Engines](Engines).
 
 ## An OpenRGB keyboard
 
