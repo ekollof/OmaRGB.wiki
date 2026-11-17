@@ -1,5 +1,7 @@
 OmaRGB paints a device when a row in [`share/devices.toml`](https://github.com/ekollof/OmaRGB/blob/master/share/devices.toml) matches it. One class does not need a row: an OpenRGB keyboard with a per-LED mode and more than one LED. Anything else the server can see stays dark.
 
+OpenRGB and OpenLinkHub keep the hardware lists. OmaRGB paints a device they can already drive: [OpenRGB 1.1 supported devices](https://openrgb.org/devices_1.1.html) and [OpenLinkHub supported devices](https://openlinkhub.dev/devices.html).
+
 ## Supported
 
 A gradient uses the theme's colour stops. A solid device uses one stop. OpenRGB sets that mode's full brightness when the mode has a brightness range.

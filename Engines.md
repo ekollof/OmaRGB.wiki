@@ -6,13 +6,13 @@ The Sound BlasterX Vanguard K08, USB `041e:3126`. There is no package. The engin
 
 ## `openrgb`
 
-When a matched device uses this engine, `install.sh` installs the Arch package `openrgb` and enables `openrgb.service`. That unit runs `openrgb --server` and listens on `127.0.0.1:6742`, which is where OmaRGB talks to it.
+When a matched device uses this engine, `install.sh` installs the Arch package `openrgb` and enables `openrgb.service`. That unit runs `openrgb --server` and listens on `127.0.0.1:6742`, which is where OmaRGB talks to it. The hardware OpenRGB can drive is on [its 1.1 supported-device list](https://openrgb.org/devices_1.1.html).
 
 A keyboard the server reports, with a per-LED mode and more than one LED, is painted with no database row. The gradient runs left to right, one colour per column when the keyboard has a matrix. A mouse, a memory stick, a motherboard, or a hub needs a row. A device with one LED, or without a per-LED mode, gets one theme colour. If the mode has a brightness range, that brightness is set to its maximum.
 
 ## `openlinkhub`
 
-Corsair hubs, in this database the Commander PRO. When that device is present, `install.sh` installs the AUR package `openlinkhub-bin` and enables `openlinkhub.service`. The service listens on `127.0.0.1:27003`. OmaRGB posts one theme colour to `/api/color/all`, the same call the web UI uses for every hub device. The `openlinkhub` binary panics if you run it yourself outside that service. If the service is down, the Commander PRO row falls back to OpenRGB and one Static colour.
+Corsair hubs, in this database the Commander PRO. When that device is present, `install.sh` installs the AUR package `openlinkhub-bin` and enables `openlinkhub.service`. The hardware it can drive is on [OpenLinkHub's supported-device list](https://openlinkhub.dev/devices.html). The service listens on `127.0.0.1:27003`. OmaRGB posts one theme colour to `/api/color/all`, the same call the web UI uses for every hub device. The `openlinkhub` binary panics if you run it yourself outside that service. If the service is down, the Commander PRO row falls back to OpenRGB and one Static colour.
 
 ## `asus_rog`
 
