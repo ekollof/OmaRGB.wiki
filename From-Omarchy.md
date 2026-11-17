@@ -32,4 +32,4 @@ Home Assistant lamps use the warmest stop by default. The bar can cycle warmest,
 * The Sound BlasterX Vanguard K08 painter. It replaces a local hook, not a mainline Omarchy command, and it writes only the LED bytes in the keyboard's lighting map.
 * OpenLinkHub for the Corsair Commander PRO.
 * Home Assistant. Lamps come from `~/.config/hass.cfg`, the same file wallpaperctl uses.
-* The palette watcher. wallpaperctl rewrites `colors.toml` without running `omarchy theme set`. OmaRGB watches that file and `keyboard.rgb` so the lights still follow.
+* The palette watcher. OmaRGB watches `colors.toml` and `keyboard.rgb`, so a later rewrite still recolours the hardware. [wallpaperctl](https://github.com/ekollof/wallpaperctl) is a separate package and is not required. It is a recommended way to rebuild that palette from the wallpaper without running `omarchy theme set`.
