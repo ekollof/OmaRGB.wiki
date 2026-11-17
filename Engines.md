@@ -6,11 +6,7 @@ The Sound BlasterX Vanguard K08, USB `041e:3126`. There is no package. The engin
 
 ## `openrgb`
 
-When a matched device uses this engine, `install.sh` installs the Arch package `openrgb`. OmaRGB then talks to the server on `127.0.0.1:6742`. The package ships `openrgb.service`, which runs `openrgb --server`. `install.sh` does not enable that service. Start it if nothing is already listening:
-
-```bash
-sudo systemctl enable --now openrgb.service
-```
+When a matched device uses this engine, `install.sh` installs the Arch package `openrgb` and enables `openrgb.service`. That unit runs `openrgb --server` and listens on `127.0.0.1:6742`, which is where OmaRGB talks to it.
 
 A keyboard the server reports, with a per-LED mode and more than one LED, is painted with no database row. The gradient runs left to right, one colour per column when the keyboard has a matrix. A mouse, a memory stick, a motherboard, or a hub needs a row. A device with one LED, or without a per-LED mode, gets one theme colour. If the mode has a brightness range, that brightness is set to its maximum.
 
