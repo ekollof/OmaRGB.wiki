@@ -23,13 +23,13 @@ The ASUS and Framework rows use the same machine checks as `omarchy-hw-asus-rog`
 
 The colour is a stop from `colors.toml`, after the white floor is removed. It is not the raw `keyboard.rgb` accent.
 
-Omarchy's OpenRGB painter reads that accent, mixes it 40% toward white, and prefers a mode whose name contains "gradient". If the scan fails it falls back to one static broadcast. OmaRGB does not mix toward white and does not broadcast. It talks to the OpenRGB server on `127.0.0.1:6742`. A per-key keyboard gets the theme stops left to right. Any other device is painted only when a database row names it, in Direct mode when that device can take a colour per LED, otherwise as one colour.
+Omarchy's OpenRGB painter reads that accent, mixes it 40% toward white, and prefers a mode whose name contains "gradient". If the scan fails it falls back to one static broadcast. OmaRGB does not mix toward white and does not broadcast. It talks to the OpenRGB server on `127.0.0.1:6742`. Every controller that can take a colour is painted. A per-key keyboard gets the theme stops left to right. One LED, or a static mode, is one colour.
 
 Home Assistant lamps use the warmest stop by default. The bar can cycle warmest, least blue, most saturated, coolest, and brightest. A lamp that is off stays off.
 
 ## What is not from Omarchy
 
 * The Sound BlasterX Vanguard K08 painter. It replaces a local hook, not a mainline Omarchy command, and it writes only the LED bytes in the keyboard's lighting map.
-* OpenLinkHub for the Corsair Commander PRO.
+* OpenLinkHub for the USB devices on its supported list, including the Corsair Commander PRO.
 * Home Assistant. Lamps come from `~/.config/hass.cfg`, the same file wallpaperctl uses.
 * The palette watcher. OmaRGB watches `colors.toml` and `keyboard.rgb`, so a later rewrite still recolours the hardware. [wallpaperctl](https://github.com/ekollof/wallpaperctl) is a separate package and is not required. It is a recommended way to rebuild that palette from the wallpaper without running `omarchy theme set`.

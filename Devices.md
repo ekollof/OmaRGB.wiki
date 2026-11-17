@@ -1,4 +1,4 @@
-OmaRGB paints a device when a row in [`share/devices.toml`](https://github.com/ekollof/OmaRGB/blob/master/share/devices.toml) matches it. One class does not need a row: an OpenRGB keyboard with a per-LED mode and more than one LED. Anything else the server can see stays dark.
+OmaRGB paints a device when a row in [`share/devices.toml`](https://github.com/ekollof/OmaRGB/blob/master/share/devices.toml) matches it, when the OpenRGB server reports a controller that can take a colour, or when its USB id is in [`share/openlinkhub.toml`](https://github.com/ekollof/OmaRGB/blob/master/share/openlinkhub.toml). A Home Assistant lamp stays dark unless `hass.cfg` lists it.
 
 OpenRGB and OpenLinkHub keep the hardware lists. OmaRGB paints a device they can already drive: [OpenRGB 1.1 supported devices](https://openrgb.org/devices_1.1.html) and [OpenLinkHub supported devices](https://openlinkhub.dev/devices.html).
 
@@ -8,7 +8,8 @@ A gradient uses the theme's colour stops. A solid device uses one stop. OpenRGB 
 
 | Device | Match | Engine | Colour |
 | --- | --- | --- | --- |
-| OpenRGB keyboards | The server reports the device type keyboard, with a per-LED mode and more than one LED | `openrgb` | Gradient, left to right, one colour per column when the keyboard has a matrix |
+| OpenRGB controllers | The server reports a device that can take a colour, and no row claimed it | `openrgb` | Gradient when it has more than one per-LED colour. A keyboard matrix is one colour per column, left to right. One LED, or a static mode, is one colour |
+| OpenLinkHub USB devices | USB `1b1c:` product id in `share/openlinkhub.toml` | `openlinkhub`, then `openrgb` when that server can see it | One colour. A controller with more than one per-LED colour stays with OpenRGB |
 | Sound BlasterX Vanguard K08 | USB `041e:3126` | `vanguard_k08` | Gradient, side to side across the key columns |
 | Razer Basilisk V3 | USB `1532:0099`, OpenRGB name contains `Basilisk V3` | `openrgb` | Gradient along the LED list |
 | Corsair Vengeance RGB Pro | OpenRGB name `Corsair Vengeance RGB Pro*` | `openrgb` | Gradient along the LED list |

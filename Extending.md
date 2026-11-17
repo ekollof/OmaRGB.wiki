@@ -1,10 +1,10 @@
 Work starts as a GitHub issue, described in [CONTRIBUTE.md](https://github.com/ekollof/OmaRGB/blob/master/CONTRIBUTE.md). This page is the shape of the change itself. Setup for the engines that already ship is on [Engines](Engines).
 
-## An OpenRGB keyboard
+## An OpenRGB device
 
-A keyboard the OpenRGB server reports, with a per-LED mode and more than one LED, is painted with no row. The gradient runs left to right, one colour per column when the device has a matrix, and along the LED list when it does not. Plug it in, leave the OpenRGB server running, and `omargb plan` should name it.
+A controller the OpenRGB server reports, when it can take a colour, is painted with no row. More than one per-LED colour is a gradient. A keyboard matrix runs left to right, one colour per column, and a strip with no matrix follows the LED list. One LED, or a static mode, is one colour. Plug it in, leave the OpenRGB server running, and `omargb plan` should name it.
 
-A mouse, a memory stick, a motherboard, or a hub still needs a row. So does a keyboard that should use an engine other than OpenRGB.
+A USB id on OpenLinkHub's list is painted by that service, from `share/openlinkhub.toml`, unless the same controller can take a colour per LED. A database row still wins when a device should use another engine.
 
 ## A database row
 

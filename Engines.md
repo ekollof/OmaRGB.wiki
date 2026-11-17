@@ -8,11 +8,11 @@ The Sound BlasterX Vanguard K08, USB `041e:3126`. There is no package. The engin
 
 When a matched device uses this engine, `install.sh` installs the Arch package `openrgb` and enables `openrgb.service`. That unit runs `openrgb --server` and listens on `127.0.0.1:6742`, which is where OmaRGB talks to it. The hardware OpenRGB can drive is on [its 1.1 supported-device list](https://openrgb.org/devices_1.1.html).
 
-A keyboard the server reports, with a per-LED mode and more than one LED, is painted with no database row. The gradient runs left to right, one colour per column when the keyboard has a matrix. A mouse, a memory stick, a motherboard, or a hub needs a row. A device with one LED, or without a per-LED mode, gets one theme colour. If the mode has a brightness range, that brightness is set to its maximum.
+Every controller the server reports that can take a colour is painted, with no database row. More than one per-LED colour is a gradient. A keyboard matrix runs left to right, one colour per column. A strip with no matrix follows the LED list. One LED, or a static mode, is one theme colour. If the mode has a brightness range, that brightness is set to its maximum. A row that already claimed the controller keeps its own engine and effect.
 
 ## `openlinkhub`
 
-Corsair hubs, in this database the Commander PRO. When that device is present, `install.sh` installs the AUR package `openlinkhub-bin` and enables `openlinkhub.service`. The hardware it can drive is on [OpenLinkHub's supported-device list](https://openlinkhub.dev/devices.html). The service listens on `127.0.0.1:27003`. OmaRGB posts one theme colour to `/api/color/all`, the same call the web UI uses for every hub device. The `openlinkhub` binary panics if you run it yourself outside that service. If the service is down, the Commander PRO row falls back to OpenRGB and one Static colour.
+USB ids from [OpenLinkHub's supported-device list](https://openlinkhub.dev/devices.html) are in `share/openlinkhub.toml`. When one of those ids is present, and OpenRGB is not already painting it LED by LED, `install.sh` installs the AUR package `openlinkhub-bin` and enables `openlinkhub.service`. The service listens on `127.0.0.1:27003`. OmaRGB posts one theme colour to `/api/color/all`, the same call the web UI uses for every device that service owns. The `openlinkhub` binary panics if you run it yourself outside that service. If the service is down and OpenRGB can see the same device, that device falls back to one OpenRGB colour. DRAM on the OpenLinkHub list has no USB id. OpenRGB paints a stick when its server reports it.
 
 ## `asus_rog`
 
