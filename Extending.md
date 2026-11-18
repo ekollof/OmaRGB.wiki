@@ -2,7 +2,7 @@ Work starts as a GitHub issue, described in [CONTRIBUTE.md](https://github.com/e
 
 ## An OpenRGB device
 
-A controller the OpenRGB server reports, when it can take a colour, is painted with no row. More than one per-LED colour is a gradient. A keyboard matrix runs left to right, one colour per column, and a strip with no matrix follows the LED list. One LED, or a static mode, is one colour. Plug it in, leave the OpenRGB server running, and `omargb plan` should name it.
+A controller the OpenRGB server reports, when it can take a colour, is painted with no row. More than one per-LED colour is a gradient. A keyboard matrix runs across the keys, or down them when the panel says so, and a strip with no matrix follows the LED list. One LED, or a static mode, is one colour. Plug it in, leave the OpenRGB server running, and `omargb plan` should name it.
 
 A USB id on OpenLinkHub's list is painted by that service, from `share/openlinkhub.toml`, unless the same controller can take a colour per LED. A database row still wins when a device should use another engine.
 

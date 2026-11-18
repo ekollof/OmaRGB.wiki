@@ -23,7 +23,7 @@ The ASUS and Framework rows use the same machine checks as `omarchy-hw-asus-rog`
 
 The colour is a stop from `colors.toml`, after the white floor is removed. It is not the raw `keyboard.rgb` accent.
 
-Omarchy's OpenRGB painter reads that accent, mixes it 40% toward white, and prefers a mode whose name contains "gradient". If the scan fails it falls back to one static broadcast. OmaRGB does not mix toward white and does not broadcast. It talks to the OpenRGB server on `127.0.0.1:6742`. Every controller that can take a colour is painted. A per-key keyboard gets the theme stops left to right. One LED, or a static mode, is one colour.
+Omarchy's OpenRGB painter reads that accent, mixes it 40% toward white, and prefers a mode whose name contains "gradient". If the scan fails it falls back to one static broadcast. OmaRGB does not mix toward white and does not broadcast. It talks to the OpenRGB server on `127.0.0.1:6742`. Every controller that can take a colour is painted. A per-key keyboard gets the theme stops across the keys, or down them when the panel says so. One LED, or a static mode, is one colour.
 
 Home Assistant lamps use the warmest stop by default. The bar can cycle warmest, least blue, most saturated, coolest, and brightest. A lamp that is off stays off.
 

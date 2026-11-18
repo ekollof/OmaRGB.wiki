@@ -2,13 +2,13 @@
 
 ## `vanguard_k08`
 
-The Sound BlasterX Vanguard K08, USB `041e:3126`. There is no package. The engine opens the keyboard's hidraw node (`/dev/input/by-id/*Vanguard*if01-hidraw`) and writes only the LED colour bytes, so the key map stays as the keyboard has it. The process has to be allowed to open that node. The gradient runs side to side across the key columns.
+The Sound BlasterX Vanguard K08, USB `041e:3126`. There is no package. The engine opens the keyboard's hidraw node (`/dev/input/by-id/*Vanguard*if01-hidraw`) and writes only the LED colour bytes, so the key map stays as the keyboard has it. The process has to be allowed to open that node. The gradient runs across the key columns, or down each column when the panel says so.
 
 ## `openrgb`
 
 When a matched device uses this engine, `install.sh` installs the Arch package `openrgb` and enables `openrgb.service`. That unit runs `openrgb --server` and listens on `127.0.0.1:6742`, which is where OmaRGB talks to it. The hardware OpenRGB can drive is on [its 1.1 supported-device list](https://openrgb.org/devices_1.1.html).
 
-Every controller the server reports that can take a colour is painted, with no database row. More than one per-LED colour is a gradient. A keyboard matrix runs left to right, one colour per column. A strip with no matrix follows the LED list. One LED, or a static mode, is one theme colour. If the mode has a brightness range, that brightness is set to its maximum. A row that already claimed the controller keeps its own engine and effect.
+Every controller the server reports that can take a colour is painted, with no database row. More than one per-LED colour is a gradient. A keyboard matrix runs across the keys, or down them when the panel says so. A strip with no matrix follows the LED list. One LED, or a static mode, is one theme colour. If the mode has a brightness range, that brightness is set to its maximum. A row that already claimed the controller keeps its own engine and effect.
 
 ## `openlinkhub`
 

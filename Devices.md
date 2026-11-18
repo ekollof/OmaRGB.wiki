@@ -8,9 +8,9 @@ A gradient uses the theme's colour stops. A solid device uses one stop. OpenRGB 
 
 | Device | Match | Engine | Colour |
 | --- | --- | --- | --- |
-| OpenRGB controllers | The server reports a device that can take a colour, and no row claimed it | `openrgb` | Gradient when it has more than one per-LED colour. A keyboard matrix is one colour per column, left to right. One LED, or a static mode, is one colour |
+| OpenRGB controllers | The server reports a device that can take a colour, and no row claimed it | `openrgb` | Gradient when it has more than one per-LED colour. A keyboard matrix runs across the keys, or down them when the panel says so. One LED, or a static mode, is one colour |
 | OpenLinkHub USB devices | USB `1b1c:` product id in `share/openlinkhub.toml` | `openlinkhub`, then `openrgb` when that server can see it | One colour. A controller with more than one per-LED colour stays with OpenRGB |
-| Sound BlasterX Vanguard K08 | USB `041e:3126` | `vanguard_k08` | Gradient, side to side across the key columns |
+| Sound BlasterX Vanguard K08 | USB `041e:3126` | `vanguard_k08` | Gradient across the key columns, or down each column when the panel says so |
 | Razer Basilisk V3 | USB `1532:0099`, OpenRGB name contains `Basilisk V3` | `openrgb` | Gradient along the LED list |
 | Corsair Vengeance RGB Pro | OpenRGB name `Corsair Vengeance RGB Pro*` | `openrgb` | Gradient along the LED list |
 | Corsair Commander PRO | USB `1b1c:0c10` | `openlinkhub`, then `openrgb` | One colour. OpenRGB is the fallback when OpenLinkHub is down |
@@ -19,7 +19,7 @@ A gradient uses the theme's colour stops. A solid device uses one stop. OpenRGB 
 | ASUS ROG keyboard | DMI `ASUSTeK COMPUTER INC.:*ROG*` | `asus_rog` | One colour, through `asusctl aura static` |
 | Home Assistant lights | A lamp named in `~/.config/hass.cfg` whose entity id matches `light.*` | `homeassistant` | One colour, and only when the lamp is already on. The default stop is the warmest |
 
-The bar can turn any of these off, or pin a gradient device to one colour. That choice is `~/.config/omargb/behaviour.json`.
+The bar can turn any of these off, or pin a gradient device to one colour. On the Vanguard and on a keyboard with a key matrix, the gradient can run across the keys or down them. That choice is `~/.config/omargb/behaviour.json`.
 
 ## Tested
 
